@@ -1,0 +1,12 @@
+*Jordan Abel M02Project;
+PROC CORR DATA=WORK.IMPORT;
+    VAR total_volume price;
+RUN;
+
+ODS GRAPHICS ON;
+
+PROC CORR DATA=WORK.IMPORT(OBS=1000) PLOTS=MATRIX(HISTOGRAM);
+    VAR total_volume price;
+RUN;
+
+ODS GRAPHICS OFF;
